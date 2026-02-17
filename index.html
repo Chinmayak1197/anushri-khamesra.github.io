@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anushri Khamesra - Biotechnology Researcher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: left;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .contact-info span {
+            margin-right: 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+        }
+
+        nav a {
+            padding: 1rem 2rem;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            background: #f8f9fa;
+            border-bottom-color: #3498db;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3498db;
+            display: inline-block;
+        }
+
+        /* About Section */
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-top: 1.5rem;
+        }
+
+        /* Experience & Education Cards */
+        .experience-item,
+        .education-item {
+            border-left: 4px solid #3498db;
+            padding-left: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .experience-item:last-child,
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .company,
+        .institution {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .role,
+        .degree {
+            font-size: 1.1rem;
+            color: #3498db;
+            font-weight: 400;
+        }
+
+        .department {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .date {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        .gpa {
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0.5rem 0;
+        }
+
+        .description {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .description li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .description li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .coursework {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .coursework-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .coursework-text {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .skill-category-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .skill-list {
+            color: #555;
+            line-height: 2;
+        }
+
+        /* Publications */
+        .publication-item {
+            border-left: 4px solid #3498db;
+            padding-left: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .publication-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .publication-meta {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .achievement-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-org {
+            color: #555;
+            margin-bottom: 0.3rem;
+        }
+
+        .achievement-date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .contact-info span {
+                display: block;
+                margin: 0.3rem 0;
+            }
+
+            nav a {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .item-header {
+                flex-direction: column;
+            }
+
+            .date {
+                margin-top: 0.5rem;
+            }
+
+            .skills-grid,
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <h1>Anushri Khamesra</h1>
+            <p class="tagline">Biotechnology Researcher | Molecular Biology | Biomarker Development | Cell Culture</p>
+            <div class="contact-info">
+                <span>khamesraanushri@gmail.com</span>
+                <span>|</span>
+                <span>(814) 280-2316</span>
+                <span>|</span>
+                <span>Boston, USA (Willing to Relocate)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#publications">Publications</a>
+            <a href="#achievements">Achievements</a>
+            <a href="https://www.linkedin.com/in/anushri-khamesra" target="_blank">LinkedIn</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                I'm a Biotechnology Researcher with a Master's degree from Pennsylvania State University, specializing in Molecular Biology, Biomarker Development, and Cell-Based Assays. Currently based in Boston, USA, I focus on developing innovative assay validation systems and translational research for therapeutic applications. My expertise spans primary cell isolation, flow cytometry, RNA sequencing analysis, and mammalian cell culture, with a strong foundation in genetic disease research and molecular diagnostics.
+            </p>
+        </section>
+
+        <!-- Work Experience Section -->
+        <section id="experience">
+            <h2 class="section-title">Work Experience</h2>
+
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <h3 class="company">Pioneering Medicines, USA</h3>
+                        <p class="role">Research Associate Co-op</p>
+                        <p class="department">Translational Science Department</p>
+                    </div>
+                    <span class="date">March 2025 - Present</span>
+                </div>
+                <ul class="description">
+                    <li>Designed and validated novel PD biomarker assays to characterize small molecule inhibitor in primary human PBMCs for SLE</li>
+                    <li>Researched and implemented methods for primary B cell isolation and culture to evaluate lead compound effect on differentiation and activation</li>
+                    <li>Analyzed immune cell population, viability and responses via flow cytometry</li>
+                    <li>Presented data analysis in cross functional meetings, contributing to experimental design improvements</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <h3 class="company">The Selleck Lab, Pennsylvania State University, USA</h3>
+                        <p class="role">Graduate Research Assistant</p>
+                        <p class="department">Department of Biochemistry and Molecular Biology</p>
+                    </div>
+                    <span class="date">Aug 2024 - Apr 2025</span>
+                </div>
+                <ul class="description">
+                    <li>Conducted genetic crosses of Drosophila melanogaster to model ALS-related phenotypes linked to altered heparan sulphate biosynthesis, utilizing negative geotaxis assays to assess behavioral differences in ~900 fruits flies</li>
+                    <li>Led transcriptomic RNA sequencing analysis on 274 genes in Hep3B liver carcinoma cells to investigate heparan sulfate pathways implicated in ALS pathology</li>
+                    <li>Performed cell culture and maintenance of three wild type and heparan sulfate biosynthesis gene knockout human mammalian cell lines (HEK, Hep3B, A375), achieving 100% viability for metabolomic variation analysis</li>
+                    <li>Collaborated in weekly lab meetings to interpret findings and prepare data for poster publication</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <h3 class="company">Pennsylvania State University, USA</h3>
+                        <p class="role">Teaching Assistant</p>
+                        <p class="department">Department of Biology</p>
+                    </div>
+                    <span class="date">Jan 2025 - May 2025</span>
+                </div>
+                <ul class="description">
+                    <li>Instructed undergraduate students in core molecular biology laboratory techniques</li>
+                    <li>Led review and office-hour sessions to clarify course concepts and address student questions</li>
+                    <li>Evaluated weekly assignments and provided timely, constructive feedback</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <h3 class="company">Tata Memorial Hospital - ACTREC, India</h3>
+                        <p class="role">Research Intern</p>
+                    </div>
+                    <span class="date">Jan 2023 - Jan 2024</span>
+                </div>
+                <ul class="description">
+                    <li>Identified novel germline mutations in BRCA gene associated with HBOC in Northern and Western Indian populations, improving regional variant insight</li>
+                    <li>Identified phenotypic-genotypic correlations in Von Hippel Lindau syndrome patients, and implemented improved nucleic acid extraction workflow</li>
+                    <li>Increased lab efficiency by 20% through PCR workflow standardization</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <h3 class="company">Oxypro Laboratory Pvt. Ltd., India</h3>
+                        <p class="role">Research Intern</p>
+                    </div>
+                    <span class="date">Dec 2021 - Jan 2022</span>
+                </div>
+                <ul class="description">
+                    <li>Conducted microbial and biochemical analyses of food and water samples for quality and safety testing</li>
+                    <li>Isolated microorganisms and performed biochemical assays to ensure sample integrity and compliance</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+
+            <div class="education-item">
+                <div class="item-header">
+                    <div>
+                        <h3 class="institution">Pennsylvania State University</h3>
+                        <p class="degree">Master of Science in Biotechnology</p>
+                        <p>University Park, PA</p>
+                        <p class="gpa">GPA: 3.92/4.00</p>
+                    </div>
+                    <span class="date">Aug 2024 - Dec 2025</span>
+                </div>
+                <div class="coursework">
+                    <p class="coursework-title">Relevant Coursework:</p>
+                    <p class="coursework-text">Molecular Biology of Gene, Molecular Biology Techniques, Microbial Biotechnology, Animal Cell Culture, Bio-fermentation</p>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="item-header">
+                    <div>
+                        <h3 class="institution">D.Y. Patil University</h3>
+                        <p class="degree">Bachelor of Technology in Biotechnology</p>
+                        <p>Mumbai, India</p>
+                        <p class="gpa">GPA: 3.89/4.00</p>
+                    </div>
+                    <span class="date">Aug 2019 - Aug 2023</span>
+                </div>
+                <div class="coursework">
+                    <p class="coursework-title">Relevant Coursework:</p>
+                    <p class="coursework-text">Molecular Biology, Genetics, Microbiology, Biological and Biochemical Techniques, Immunology</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">Skills</h2>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Laboratory Skills</h3>
+                    <p class="skill-list">Cell-Based Assay Development, Biomarker Validation, DNA/RNA Extraction, PCR, qPCR, ELISA, Western Blot, MSD (Meso Scale Discovery), ELISpot, Primary Human Cell Isolation, Flow Cytometry, BSL2 Mammalian Cell Culture, Gel Electrophoresis, Sanger Sequencing Analysis, NGS</p>
+                </div>
+
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Technical Skills</h3>
+                    <p class="skill-list">Excel, GraphPad Prism, Microsoft 365, Meso Scale Discovery Workbench, Flow Jo</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications Section -->
+        <section id="publications">
+            <h2 class="section-title">Publications</h2>
+
+            <div class="publication-item">
+                <h3 class="publication-title">Decreasing Heparan Sulfate Biosynthesis Suppresses Neurodegeneration and Promotes Mitochondrial Function</h3>
+                <p class="publication-meta">Poster Presentation - 15th World Congress on Targeting Mitochondria 2024, Berlin</p>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements">
+            <h2 class="section-title">Achievements & Certifications</h2>
+
+            <div class="achievements-grid">
+                <div class="achievement-item">
+                    <h3 class="achievement-title">Homer F. Braddock Scholarship</h3>
+                    <p class="achievement-org">Pennsylvania State University</p>
+                    <p class="achievement-date">May 2025</p>
+                </div>
+
+                <div class="achievement-item">
+                    <h3 class="achievement-title">HPLC - Hands on Workshop</h3>
+                    <p class="achievement-org">Anatek Services Pvt. Ltd.</p>
+                    <p class="achievement-date">March 2022</p>
+                </div>
+
+                <div class="achievement-item">
+                    <h3 class="achievement-title">Plant Cell Bioprocessing</h3>
+                    <p class="achievement-org">NPTEL Certification</p>
+                    <p class="achievement-date">July 2022</p>
+                </div>
+
+                <div class="achievement-item">
+                    <h3 class="achievement-title">Human Molecular Genetics</h3>
+                    <p class="achievement-org">NPTEL Certification</p>
+                    <p class="achievement-date">March 2022</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            <a href="mailto:khamesraanushri@gmail.com">Email</a> |
+            <a href="https://www.linkedin.com/in/anushri-khamesra" target="_blank">LinkedIn</a> |
+            <a href="tel:+18142802316">Phone</a>
+        </p>
+        <p style="margin-top: 1rem; opacity: 0.8;">&copy; 2026 Anushri Khamesra. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
